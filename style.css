@@ -1,0 +1,188 @@
+/* =========================================
+   PASSWORD STRENGTH CHECKER — style.css
+========================================= */
+
+
+/* ── 1. PAGE BACKGROUND ────────────────── */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;   /* center left-right */
+  align-items: center;       /* center top-bottom */
+  background-color: #0f1117;
+  font-family: 'Mulish', sans-serif;
+}
+
+
+/* ── 2. THE CARD ───────────────────────── */
+.card {
+  background-color: #1a1d27;
+  width: 360px;
+  border-radius: 20px;
+  padding: 36px 28px;
+  border: 1px solid #2e3247;
+  animation: fadeUp 0.6s ease both;
+}
+
+
+/* ── 3. TITLE & SUBTITLE ───────────────── */
+.title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #f0f0f5;
+  margin: 0 0 6px;
+  text-align: center;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #6a6a80;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+
+/* ── 4. INPUT ROW ──────────────────────── 
+   We use flexbox so the input and the eye
+   button sit side by side on one line.
+─────────────────────────────────────────── */
+.input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* The text input box */
+.input {
+  flex: 1;                    /* takes all remaining width */
+  background-color: #23263a;
+  border: 1px solid #2e3247;
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: #f0f0f5;
+  font-size: 14px;
+  font-family: 'Mulish', sans-serif;
+  outline: none;              /* removes blue browser outline */
+  transition: border-color 0.2s;
+}
+
+/* Border glows when you click inside the input */
+.input:focus {
+  border-color: #6c63ff;
+}
+
+/* The 👁 show/hide button */
+.eye-btn {
+  background-color: #23263a;
+  border: 1px solid #2e3247;
+  border-radius: 10px;
+  padding: 0 14px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.eye-btn:hover {
+  background-color: #2e3247;
+}
+
+
+/* ── 5. STRENGTH BAR ROW ───────────────── 
+   4 blocks side by side. Each block lights
+   up a different color based on strength.
+─────────────────────────────────────────── */
+.bar-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+/* One single bar block */
+.bar {
+  flex: 1;                    /* all 4 bars share width equally */
+  height: 6px;
+  border-radius: 10px;
+  background-color: #2e3247; /* default = dark/empty */
+  transition: background-color 0.3s; /* smooth color change */
+}
+
+/* These classes are added by JavaScript */
+.bar.weak     { background-color: #e74c3c; } /* red    */
+.bar.fair     { background-color: #e67e22; } /* orange */
+.bar.good     { background-color: #f1c40f; } /* yellow */
+.bar.strong   { background-color: #2ecc71; } /* green  */
+
+
+/* ── 6. STRENGTH LABEL ─────────────────── 
+   The text that says "Weak", "Strong" etc.
+   JavaScript changes the color using classes.
+─────────────────────────────────────────── */
+.strength-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  margin: 0 0 20px;
+  color: #6a6a80;             /* default muted color */
+  transition: color 0.3s;
+}
+
+.strength-label.weak    { color: #e74c3c; }
+.strength-label.fair    { color: #e67e22; }
+.strength-label.good    { color: #f1c40f; }
+.strength-label.strong  { color: #2ecc71; }
+
+
+/* ── 7. CHECKLIST ──────────────────────── 
+   list-style: none removes the bullet dots.
+   Each rule turns green when it passes.
+─────────────────────────────────────────── */
+.checklist {
+  list-style: none;           /* no bullet points */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;     /* stacked vertically */
+  gap: 10px;
+}
+
+.checklist li {
+  font-size: 13px;
+  color: #6a6a80;             /* default = grey (not passed) */
+  padding-left: 24px;         /* space for the icon */
+  position: relative;
+  transition: color 0.2s;
+}
+
+/* The ✗ icon (fail) — using ::before pseudo-element */
+.checklist li::before {
+  content: '✗';
+  position: absolute;
+  left: 0;
+  color: #e74c3c;
+}
+
+/* When JS adds class "passed", the rule turns green */
+.checklist li.passed {
+  color: #2ecc71;
+}
+
+/* The ✓ icon (pass) */
+.checklist li.passed::before {
+  content: '✓';
+  color: #2ecc71;
+}
+
+
+/* ── 8. FADE-UP ANIMATION ──────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

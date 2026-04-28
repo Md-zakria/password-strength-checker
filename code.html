@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Password Strength Checker</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700&family=Mulish:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <!-- Our CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card">
+
+    <!-- Title -->
+    <h1 class="title">Password Checker</h1>
+    <p class="subtitle">See how strong your password is</p>
+
+    <!-- Password input row -->
+    <div class="input-row">
+      <input
+        type="password"
+        id="passwordInput"
+        class="input"
+        placeholder="Type your password..."
+      />
+      <!-- Eye button to show/hide password -->
+      <button class="eye-btn" id="eyeBtn" onclick="toggleVisibility()">👁</button>
+    </div>
+
+    <!-- Strength bar made of 4 blocks -->
+    <div class="bar-row">
+      <div class="bar" id="bar1"></div>
+      <div class="bar" id="bar2"></div>
+      <div class="bar" id="bar3"></div>
+      <div class="bar" id="bar4"></div>
+    </div>
+
+    <!-- Strength label text e.g. "Strong" -->
+    <p class="strength-label" id="strengthLabel">Start typing to check</p>
+
+    <!-- Checklist of rules -->
+    <ul class="checklist">
+      <li id="check-length">  At least 8 characters</li>
+      <li id="check-upper">   Has an uppercase letter (A–Z)</li>
+      <li id="check-lower">   Has a lowercase letter (a–z)</li>
+      <li id="check-number">  Has a number (0–9)</li>
+      <li id="check-special"> Has a special character (!@#$...)</li>
+    </ul>
+
+  </div>
+
+  <!-- JS file always goes at the bottom of body -->
+  <script src="index.js"></script>
+
+</body>
+</html>
